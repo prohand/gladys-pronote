@@ -103,6 +103,8 @@ const BY_NAME = {
   SuspendedIPError: [ERROR_CODES.SUSPENDED_IP, true],
   RateLimitedError: [ERROR_CODES.RATE_LIMITED, true],
   BusyPageError: [ERROR_CODES.UNAVAILABLE, true],
+  // AbortSignal.timeout() of the fetcher.
+  TimeoutError: [ERROR_CODES.UNAVAILABLE, true],
   PageUnavailableError: [ERROR_CODES.UNAVAILABLE, true],
   SessionExpiredError: [ERROR_CODES.SESSION_EXPIRED, true],
   SessionClosedError: [ERROR_CODES.SESSION_CLOSED, true],
