@@ -72,3 +72,13 @@ test('the fetcher passes method, headers, body and redirect through', async () =
   assert.equal(got.options.body, '{"a":1}');
   assert.deepEqual(got.options.headers, { 'Content-Type': 'application/json' });
 });
+
+test('every request has a deadline', async () => {
+  let signal;
+  const fetcher = createPronoteFetcher(async (_href, options) => {
+    signal = options.signal;
+    return { status: 200, text: async () => '', headers: {} };
+  });
+  await fetcher({ url: new URL('https://0123456a.index-education.net/pronote/') });
+  assert.ok(signal instanceof AbortSignal);
+});

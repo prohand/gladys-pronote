@@ -13,6 +13,9 @@
 /** The instance page pawnote reads before logging in. */
 const INSTANCE_PAGE = /\/mobile\.[a-z]+\.html$/i;
 
+// `fetch` alone waits up to 5 minutes for a silent server.
+export const REQUEST_TIMEOUT_MS = 15_000;
+
 /**
  * Remove the `;` PRONOTE 2026.2 puts between the `Start(…)` call and the end of
  * its `try` block.
@@ -37,6 +40,7 @@ export function createPronoteFetcher(fetchImpl = fetch) {
       headers: request.headers ?? {},
       method: request.method ?? 'GET',
       body: request.content,
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
     let content = await response.text();
     if (INSTANCE_PAGE.test(request.url.pathname)) {
