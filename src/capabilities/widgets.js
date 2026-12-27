@@ -39,6 +39,7 @@ import {
 } from '../pronote/derive.js';
 import { addDays, dayKey, formatPoints, timeOf, truncate } from '../pronote/format.js';
 import { localeOf, pick } from '../i18n.js';
+import { dateFormatter } from '../dateFormatter.js';
 
 const logger = createLogger({ name: 'widgets' });
 
@@ -206,13 +207,13 @@ const T = {
 /** A day, written the way the reader's language writes it: `Tue 15/10`. */
 function dayLabel(day, language) {
   const date = new Date(`${day}T12:00:00`);
-  const weekday = new Intl.DateTimeFormat(localeOf(language), { weekday: 'short' }).format(date);
+  const weekday = dateFormatter(localeOf(language), { weekday: 'short' }).format(date);
   return `${weekday} ${day.slice(8, 10)}/${day.slice(5, 7)}`;
 }
 
 /** A day as a heading: `Tuesday 15 October`. */
 function dayHeading(day, language) {
-  return new Intl.DateTimeFormat(localeOf(language), {
+  return dateFormatter(localeOf(language), {
     weekday: 'long',
     day: 'numeric',
     month: 'long',
