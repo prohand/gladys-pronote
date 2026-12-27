@@ -6,6 +6,8 @@ All notable changes to this integration are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.6] - 2026-12-27
+
 ### Fixed
 
 - Memory growth: the date formatters are now reused instead of being created again for every date, which could fill the memory of the container over time.
@@ -133,7 +135,8 @@ All notable changes to this integration are documented here. The format follows
 - Configuration buttons: test the connection, log in with a QR code, forget the saved session.
 - Texts in English, French, German and Spanish (configuration screen, messages, widgets, documentation).
 
-[Unreleased]: https://github.com/prohand/gladys-pronote/compare/v0.1.5...HEAD
+[Unreleased]: https://github.com/prohand/gladys-pronote/compare/v0.1.6...HEAD
+[0.1.6]: https://github.com/prohand/gladys-pronote/compare/v0.1.5...v0.1.6
 [0.1.5]: https://github.com/prohand/gladys-pronote/compare/v0.1.4...v0.1.5
 [0.1.4]: https://github.com/prohand/gladys-pronote/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/prohand/gladys-pronote/compare/v0.1.2...v0.1.3
